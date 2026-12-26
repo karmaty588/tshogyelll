@@ -1,65 +1,714 @@
-* { box-sizing: border-box; }
+
+/* ==========================================
+   ENOworld — PREMIUM STREAK PAGE
+   Modern Green & Gold Theme
+========================================== */
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --forest: #173e32;
+    --deep: #102b24;
+    --leaf: #377c55;
+    --light-leaf: #72ad78;
+    --mint: #dceee1;
+    --cream: #fffdf4;
+    --gold: #e5c46b;
+    --white: #ffffff;
+    --ink: #21372e;
+    --gray: #718078;
+    --shadow: 0 8px 25px #173e3215;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   BODY
+========================================== */
+
 body {
-  margin: 0;
-  background: #e4f1e5;
-  color: #173e32;
-  font: 20px/1.7 Arial, sans-serif;
+    background: #eaf2e9;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
 }
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
 .navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 2%;
-  background: #123c2e;
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--deep);
+    box-shadow: 0 3px 15px #00000020;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
-.logo { color: white; font-size: 22px; font-weight: bold; text-decoration: none; }
-.logo span { color: #e5c46b; }
-.nav-links, .nav-links ul, .nav-links ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+
+.logo {
+    color: var(--white);
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+    white-space: nowrap;
 }
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links,
+.nav-links ul,
+.nav-links ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .nav-links a {
-  display: block;
-  padding: 7px 9px;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  text-decoration: none;
-  border-radius: 7px;
+    display: block;
+    padding: 9px 15px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
 }
-.nav-links a:hover, .nav-links a.active { background: #e5c46b; color: #123c2e; }
-.streak-hero, .hero {
-  padding: 55px 4%;
-  text-align: center;
-  color: white;
-  background: linear-gradient(#102b2470,#102b24bb),
-    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1900&q=85") center/cover;
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--gold);
+    color: var(--deep);
 }
-h1 { font-size: clamp(42px,6vw,76px); line-height: 1.1; }
-h2 { font-size: clamp(30px,4vw,46px); }
-section { padding: 32px 4%; }
-.month-grid, .streak-grid, .challenge-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr));
-  gap: 16px;
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.streak-hero,
+.hero,
+.page-hero {
+    min-height: 380px;
+    padding: 85px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            #102b2490,
+            #102b24dc
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1900&q=85")
+        center/cover no-repeat;
 }
-.month-card, .streak-card, .challenge-card {
-  padding: 24px;
-  background: #fffdf4;
-  border-radius: 16px;
-  border-bottom: 5px solid #c6a447;
+
+.page-hero .eyebrow {
+    display: inline-block;
+    padding: 7px 18px;
+    margin-bottom: 15px;
+    background: #e5c46b30;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
+
+.streak-hero h1,
+.hero h1,
+.page-hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.streak-hero p,
+.hero p,
+.page-hero p {
+    max-width: 700px;
+    font-size: 19px;
+    color: #f0f5ee;
+    margin-bottom: 20px;
+}
+
+/* HERO BUTTON */
+
+.hero button,
+.streak-hero button {
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero button:hover,
+.streak-hero button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
+
+section {
+    padding: 55px 6%;
+}
+
+section h2 {
+    color: var(--forest);
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+section > p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   MONTHLY ECO CHALLENGE SECTION
+========================================== */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section > h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* MAIN FORM CARD */
+
+.feature-card {
+    max-width: 1000px;
+    margin: auto;
+    padding: 38px;
+    background: var(--cream);
+    border: 1px solid white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* ==========================================
+   FORM LABELS
+========================================== */
+
+.feature-card > label {
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.feature-card input[type="month"],
+.feature-card input[type="text"],
+.feature-card input:not([type]),
+.feature-card textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f3f8f1;
+    border: 2px solid var(--mint);
+    border-radius: 12px;
+    outline: none;
+    color: var(--forest);
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.feature-card input:focus,
+.feature-card textarea:focus {
+    border-color: var(--leaf);
+    background: white;
+    box-shadow: 0 0 0 4px #377c5515;
+}
+
+.feature-card input::placeholder,
+.feature-card textarea::placeholder {
+    color: #9aa79e;
+}
+
+/* ==========================================
+   PHOTO UPLOAD
+========================================== */
+
+.feature-card input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    background: #f3f8f1;
+    border: 2px dashed #9bbda1;
+    border-radius: 12px;
+    color: var(--gray);
+    cursor: pointer;
+}
+
+.feature-card input[type="file"]::file-selector-button {
+    padding: 9px 15px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--forest);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ==========================================
+   DAILY TRACKER HEADING
+========================================== */
+
+.feature-card h3 {
+    color: var(--forest);
+    font-size: 25px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--mint);
+}
+
+/* ==========================================
+   DAILY TICKING BOX GRID
+========================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin: 10px 0 25px;
+}
+
+/* INDIVIDUAL DAY BOX */
+
+.card-grid label {
+    min-width: 0;
+    min-height: 78px;
+    padding: 12px 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    background: #f0f6ef;
+    border: 2px solid var(--mint);
+    border-radius: 14px;
+
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* CHECKBOX DESIGN */
+
+.card-grid input[type="checkbox"] {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid #91b49a;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    position: relative;
+    transition: 0.25s ease;
+}
+
+/* CHECKED CHECKBOX */
+
+.card-grid input[type="checkbox"]:checked {
+    background: var(--leaf);
+    border-color: var(--leaf);
+}
+
+.card-grid input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    top: -3px;
+    left: 3px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* COMPLETED DAY */
+
+.card-grid label:has(input:checked) {
+    background: #dceee1;
+    border-color: var(--leaf);
+    color: var(--forest);
+    box-shadow: 0 4px 12px #377c5518;
+}
+
+/* HOVER EFFECT */
+
+.card-grid label:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    background: #fff9e9;
+    box-shadow: 0 5px 15px #173e3212;
+}
+
+.card-grid label:has(input:checked):hover {
+    background: #dceee1;
+    border-color: var(--leaf);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.card-grid input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   MONTHLY REFLECTION
+========================================== */
+
+.feature-card textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   MONTHLY STREAK GRID
+========================================== */
+
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.month-card {
+    padding: 27px;
+    background: var(--cream);
+    border-radius: 18px;
+    border-bottom: 5px solid var(--gold);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.month-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #173e3220;
+}
+
+.month-card h3 {
+    color: var(--forest);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.month-card p {
+    color: var(--gray);
+    margin-bottom: 8px;
+}
+
+/* ==========================================
+   STREAK CARDS
+========================================== */
+
+.streak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.streak-card {
+    padding: 28px;
+    background: var(--cream);
+    border-radius: 18px;
+    border-left: 5px solid var(--leaf);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.streak-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #173e3220;
+}
+
+.streak-card h3 {
+    font-size: 23px;
+    color: var(--forest);
+    margin-bottom: 10px;
+}
+
+.streak-card p {
+    color: var(--gray);
+}
+
+/* ==========================================
+   CHALLENGE CARDS
+========================================== */
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.challenge-card {
+    padding: 28px;
+    background: var(--cream);
+    border-radius: 18px;
+    border-bottom: 5px solid var(--gold);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.challenge-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #173e3220;
+}
+
+.challenge-card h3 {
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.challenge-card p {
+    color: var(--gray);
+}
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
 .progress-bar {
-  height: 18px;
-  border-radius: 20px;
-  background: #c8ddcb;
-  overflow: hidden;
+    width: 100%;
+    height: 16px;
+    background: #d5e4d7;
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 15px 0;
 }
-.progress-fill { height: 100%; background: #377c55; }
-footer { background: #123c2e; color: white; padding: 20px; text-align: center; }
-@media(max-width:850px) { .navbar { flex-wrap: wrap; } }
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        var(--leaf),
+        var(--gold)
+    );
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button,
+.btn {
+    font-family: Arial, sans-serif;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin-top: 15px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--leaf);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #173e3225;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: var(--deep);
+    color: white;
+    padding: 30px 5%;
+    text-align: center;
+}
+
+footer p {
+    font-size: 14px;
+    color: var(--mint);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN — TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px 4%;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .streak-hero,
+    .hero,
+    .page-hero {
+        min-height: 320px;
+        padding: 65px 5%;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .feature-card {
+        padding: 28px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN — MOBILE
+========================================== */
+
+@media (max-width: 500px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 3px;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .streak-hero,
+    .hero,
+    .page-hero {
+        min-height: 280px;
+        padding: 50px 5%;
+    }
+
+    .page-hero h1 {
+        font-size: 36px;
+    }
+
+    .page-hero p {
+        font-size: 15px;
+    }
+
+    .feature-card {
+        padding: 20px 15px;
+        border-radius: 17px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .card-grid label {
+        min-height: 68px;
+        padding: 8px 3px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    .card-grid input[type="checkbox"] {
+        width: 21px;
+        height: 21px;
+    }
+
+    .feature-card h3 {
+        font-size: 21px;
+    }
+
+    .month-grid,
+    .streak-grid,
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
